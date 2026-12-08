@@ -1,0 +1,277 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Design system "Pura Pasión" (sub-marca para el hincha) — pasado a código
+   desde «Pura Pasión — Branding y web» (dic 2026). SCOPEADO bajo
+   .site-purapasion para no pisar el :root global de las demás marcas.
+   Fuentes: next/font/local en lib/brand-fonts.ts (--font-pp-*).
+   Paleta: Noche 60% · Tribuna 20% · Blanco 12% · Cancha 8%.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.site-purapasion {
+  --pp-noche: #0c1427;
+  --pp-tribuna: #16213a;
+  --pp-cancha: #2aa53d;
+  --pp-cesped: #1e7f2f;
+  --pp-blanco: #ffffff;
+  --pp-niebla: #f2f5f9;
+  --pp-acero: #9aa6bc;
+  --pp-pizarra: #5b6780;
+  --pp-line: rgba(154, 166, 188, 0.18);
+  --pp-display: var(--font-pp-display), "Arial Black", sans-serif;
+  --pp-body: var(--font-pp-body), system-ui, sans-serif;
+
+  /* Tokens shadcn: así la tienda, la ficha de producto, el carrito y
+     /my-order, /checkout/* (que usan bg-card, border-border,
+     text-muted-foreground…) heredan la paleta sin clases dedicadas. */
+  --background: var(--pp-noche);
+  --foreground: var(--pp-blanco);
+  --card: var(--pp-tribuna);
+  --card-foreground: var(--pp-blanco);
+  --popover: var(--pp-tribuna);
+  --popover-foreground: var(--pp-blanco);
+  --primary: var(--pp-cancha);
+  --primary-foreground: var(--pp-noche);
+  --secondary: var(--pp-tribuna);
+  --secondary-foreground: var(--pp-blanco);
+  --muted: var(--pp-tribuna);
+  --muted-foreground: var(--pp-acero);
+  --accent: var(--pp-tribuna);
+  --accent-foreground: var(--pp-blanco);
+  --border: #24314f;
+  --input: #24314f;
+  --ring: var(--pp-cancha);
+
+  background: var(--pp-noche);
+  color: var(--pp-blanco);
+  font-family: var(--pp-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-purapasion a { color: inherit; }
+.site-purapasion h1,
+.site-purapasion h2,
+.site-purapasion h3,
+.site-purapasion p { margin: 0; }
+.site-purapasion label { color: var(--pp-acero); }
+
+/* Sección clara (Niebla): mismos componentes, tokens invertidos. */
+.pp-light {
+  --background: var(--pp-niebla);
+  --foreground: var(--pp-noche);
+  --card: var(--pp-blanco);
+  --card-foreground: var(--pp-noche);
+  --muted: #e6eaf1;
+  --muted-foreground: var(--pp-pizarra);
+  --border: #dde2ea;
+  background: var(--pp-niebla);
+  color: var(--pp-noche);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+.pp-wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.pp-h {
+  font-family: var(--pp-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+.pp-h1 { font-size: clamp(44px, 7vw, 76px); }
+.pp-h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.05; }
+.pp-h3 { font-family: var(--pp-display); font-weight: 700; font-size: 20px; line-height: 1.2; }
+.pp-eyebrow {
+  font-family: var(--pp-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pp-cancha);
+}
+.pp-light .pp-eyebrow { color: var(--pp-cesped); }
+.pp-lead { font-size: 18px; line-height: 1.55; color: var(--pp-acero); }
+.pp-light .pp-lead { color: var(--pp-pizarra); }
+.pp-section { padding: 88px 0; }
+
+.pp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px; border-radius: 8px;
+  font-family: var(--pp-display); font-weight: 800; font-size: 14px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1.5px solid transparent; cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.pp-btn:hover { transform: translateY(-1px); }
+.pp-btn-cancha { background: var(--pp-cancha); color: var(--pp-noche) !important; }
+.pp-btn-cancha:hover { background: #33b847; }
+.pp-btn-ghost { border-color: var(--pp-line); color: var(--pp-blanco) !important; background: transparent; }
+.pp-btn-ghost:hover { border-color: var(--pp-blanco); }
+.pp-btn-noche { background: var(--pp-noche); color: var(--pp-blanco) !important; }
+.pp-btn-noche:hover { background: var(--pp-tribuna); }
+.pp-btn-line-noche { border-color: var(--pp-noche); color: var(--pp-noche) !important; background: transparent; }
+.pp-btn-line-noche:hover { background: rgba(12, 20, 39, .08); }
+.pp-btn:focus-visible, .pp-nav a:focus-visible, .pp-icon-btn:focus-visible {
+  outline: 2px solid var(--pp-cancha); outline-offset: 3px;
+}
+
+/* ── Barra de anuncio + navbar ───────────────────────────────────────── */
+.pp-announce {
+  background: var(--pp-cancha); color: var(--pp-noche);
+  font-family: var(--pp-display); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-align: center; padding: 8px 16px;
+}
+.pp-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(12, 20, 39, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pp-line);
+}
+.pp-nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+.pp-brand { display: flex; align-items: center; gap: 10px; }
+.pp-brand-name { font-family: var(--pp-display); font-weight: 900; font-size: 17px; letter-spacing: 0.01em; text-transform: uppercase; }
+.pp-nav-links { display: flex; align-items: center; gap: 26px; }
+.pp-nav-links a { font-weight: 600; font-size: 15px; color: var(--pp-blanco); opacity: .88; transition: opacity .2s, color .2s; }
+.pp-nav-links a:hover, .pp-nav-links a.on { opacity: 1; color: var(--pp-cancha); }
+.pp-nav-links a.pp-hl, .pp-nav-mobile a.pp-hl { color: var(--pp-cancha); opacity: 1; }
+.pp-icon-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 8px; color: var(--pp-blanco);
+  background: transparent; border: 0; cursor: pointer;
+}
+.pp-icon-btn:hover { background: var(--pp-tribuna); }
+.pp-badge {
+  position: absolute; top: 3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 999px; background: var(--pp-cancha); color: var(--pp-noche);
+  font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.pp-nav-toggle { display: none; }
+.pp-nav-mobile { display: none; }
+@media (max-width: 960px) {
+  .pp-nav-links { display: none; }
+  .pp-nav-toggle { display: inline-flex; }
+  .pp-nav-mobile {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px 24px 20px; border-top: 1px solid var(--pp-line);
+  }
+  .pp-nav-mobile a { display: flex; align-items: center; gap: 10px; padding: 12px 0; font-weight: 600; border-bottom: 1px solid var(--pp-line); }
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.pp-hero { padding: 72px 0 88px; }
+.pp-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.pp-hero h1 { margin: 18px 0 22px; }
+.pp-hero .pp-lead { max-width: 480px; }
+.pp-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.pp-hero-media { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: 520px; }
+.pp-tile { position: relative; overflow: hidden; border-radius: 16px; background: var(--pp-tribuna); }
+.pp-tile-tall { grid-row: span 2; }
+.pp-tile img { object-fit: cover; transition: transform .6s ease; }
+.pp-tile:hover img { transform: scale(1.04); }
+.pp-tile-badge {
+  position: absolute; left: 12px; bottom: 12px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(12, 20, 39, .88); color: var(--pp-blanco);
+  font-family: var(--pp-display); font-weight: 800; font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; padding: 7px 11px; border-radius: 999px;
+}
+.pp-tile-badge svg { color: var(--pp-cancha); }
+@media (max-width: 860px) {
+  .pp-hero { padding: 48px 0 64px; }
+  .pp-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pp-hero-media { height: 420px; }
+}
+
+/* ── Cuatro mundos ───────────────────────────────────────────────────── */
+.pp-worlds { background: var(--pp-tribuna); }
+.pp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+.pp-more { font-weight: 600; font-size: 14px; color: var(--pp-cancha) !important; }
+.pp-light .pp-more { color: var(--pp-noche) !important; text-decoration: underline; text-underline-offset: 4px; }
+.pp-worlds-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pp-world { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--pp-noche); transition: transform .25s; }
+.pp-world:hover { transform: translateY(-3px); }
+.pp-world-img { position: relative; aspect-ratio: 5 / 4; background: var(--pp-noche); }
+.pp-world-img img { object-fit: cover; }
+.pp-world-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(135deg, #18233c 0 12px, #1b2742 12px 24px);
+}
+.pp-world-body { padding: 18px 18px 22px; }
+.pp-world-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.pp-world-title svg { color: var(--pp-cancha); flex-shrink: 0; transition: transform .2s; }
+.pp-world:hover .pp-world-title svg { transform: translateX(3px); }
+.pp-world p { font-size: 14px; line-height: 1.5; color: var(--pp-acero); }
+@media (max-width: 960px) { .pp-worlds-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .pp-worlds-grid { grid-template-columns: 1fr; } }
+
+/* ── Catálogo (sección clara) ────────────────────────────────────────── */
+.pp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.pp-chip {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid #cfd6e1; background: var(--pp-blanco); color: var(--pp-noche);
+  font-weight: 600; font-size: 14px; transition: background .2s, color .2s;
+}
+.pp-chip:hover, .pp-chip.on { background: var(--pp-noche); color: var(--pp-blanco); border-color: var(--pp-noche); }
+.pp-products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 960px) { .pp-products { grid-template-columns: repeat(2, 1fr); } }
+
+/* ── Edición limitada (Navidad) ──────────────────────────────────────── */
+.pp-ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.pp-ed-media { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+.pp-ed-media .pp-tile { aspect-ratio: 1; }
+.pp-ed-media .pp-tile:nth-child(2) { transform: translateY(28px); }
+.pp-ed h2 { margin: 14px 0 18px; }
+.pp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.pp-tag { padding: 7px 13px; border-radius: 999px; background: var(--pp-tribuna); font-size: 13px; font-weight: 600; }
+@media (max-width: 860px) { .pp-ed-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+/* ── Banda verde: premiá a tu torneo ─────────────────────────────────── */
+.pp-band { background: var(--pp-cancha); color: var(--pp-noche); padding: 64px 0; overflow: hidden; }
+.pp-band-in { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.pp-band p { max-width: 520px; font-size: 17px; line-height: 1.55; margin: 14px 0 26px; color: #0b2a12; }
+.pp-band-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.pp-band-symbol { flex-shrink: 0; width: 200px; height: auto; opacity: .95; }
+@media (max-width: 760px) { .pp-band-symbol { display: none; } }
+
+/* ── Así lo hacemos ──────────────────────────────────────────────────── */
+.pp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pp-step { background: var(--pp-tribuna); border-radius: 14px; padding: 26px 24px 28px; }
+.pp-step-n { font-family: var(--pp-display); font-weight: 900; font-size: 34px; color: var(--pp-cancha); line-height: 1; margin-bottom: 14px; }
+.pp-step p { font-size: 14px; line-height: 1.55; color: var(--pp-acero); margin-top: 8px; }
+@media (max-width: 760px) { .pp-steps { grid-template-columns: 1fr; } }
+
+/* ── Sumate a la hinchada ────────────────────────────────────────────── */
+.pp-join {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  background: var(--pp-tribuna); border-radius: 18px; padding: 36px 32px;
+}
+.pp-join p { color: var(--pp-acero); margin-top: 8px; }
+.pp-join-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+.pp-foot { border-top: 1px solid var(--pp-line); padding: 56px 0 28px; }
+.pp-foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, auto); gap: 48px; }
+.pp-foot-col h4 {
+  font-family: var(--pp-display); font-weight: 800; font-size: 12px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--pp-cancha); margin: 0 0 14px;
+}
+.pp-foot-col a { display: block; font-size: 14px; padding: 4px 0; color: var(--pp-blanco); opacity: .85; }
+.pp-foot-col a:hover { opacity: 1; color: var(--pp-cancha); }
+.pp-foot-about { font-size: 13px; color: var(--pp-acero); max-width: 260px; margin-top: 12px; line-height: 1.5; }
+.pp-foot-bottom {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--pp-line);
+  font-size: 12px; color: var(--pp-acero);
+}
+@media (max-width: 760px) { .pp-foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; } .pp-foot-brand { grid-column: span 2; } }
+
+/* ── Formularios en pantallas compartidas (/my-order, /checkout/*) ───── */
+.pp-input {
+  width: 100%; min-height: 50px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid #24314f; background: var(--pp-tribuna); color: var(--pp-blanco); font-size: 16px;
+}
+.pp-input::placeholder { color: var(--pp-acero); }
+.pp-input:focus { outline: none; border-color: var(--pp-cancha); box-shadow: 0 0 0 3px rgba(42, 165, 61, .25); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-tile img, .pp-world, .pp-btn { transition: none; }
+  .pp-tile:hover img, .pp-world:hover, .pp-btn:hover { transform: none; }
+}

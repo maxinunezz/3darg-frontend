@@ -13,11 +13,13 @@ import { PrintGymNavbar } from "@/components/printgym/printgym-navbar";
 import { PrintGymFooter } from "@/components/printgym/printgym-footer";
 import { MiniSlamNavbar } from "@/components/minislam/minislam-navbar";
 import { MiniSlamFooter } from "@/components/minislam/minislam-footer";
+import { PuraPasionNavbar } from "@/components/purapasion/purapasion-navbar";
+import { PuraPasionFooter } from "@/components/purapasion/purapasion-footer";
 import { WhatsappCommunityWidget } from "@/components/whatsapp-community-widget";
 import { BrandThemeInjector } from "@/components/brand-theme-injector";
 import { useBrand } from "@/lib/useBrand";
 import { BRAND_AWARE_PATHS, ROOT_BRAND_SLUG } from "@/lib/brand-context";
-import { lmDisplay, lmSans, pgDisplay, pgBody, pgMono, msDisplay, msSans, msMono } from "@/lib/brand-fonts";
+import { lmDisplay, lmSans, pgDisplay, pgBody, pgMono, msDisplay, msSans, msMono, ppDisplay, ppBody } from "@/lib/brand-fonts";
 
 interface MainChromeProps {
   children: ReactNode;
@@ -142,6 +144,19 @@ function MainChromeInner({ children, footerData, footerLogo, brand3darg }: MainC
         <MiniSlamNavbar brand={fetchedBrand} />
         {children}
         <MiniSlamFooter brand={fetchedBrand} />
+        <WhatsappCommunityWidget brand={fetchedBrand} />
+      </div>
+    );
+  }
+
+  if (brandSlug === "purapasion") {
+    // Mismo motivo que Lumy/Print&Gym/MiniSlam: `.site-purapasion .pp-*` necesita el wrapper.
+    return (
+      <div className={`site-purapasion min-h-screen flex flex-col ${ppDisplay.variable} ${ppBody.variable}`}>
+        {themeInjector}
+        <PuraPasionNavbar brand={fetchedBrand} />
+        {children}
+        <PuraPasionFooter brand={fetchedBrand} />
         <WhatsappCommunityWidget brand={fetchedBrand} />
       </div>
     );

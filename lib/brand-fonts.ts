@@ -80,3 +80,30 @@ export const pgMono = localFont({
   display: "swap",
   adjustFontFallback: false,
 });
+
+// --- Pura Pasión ---
+// Saira (títulos, botones, etiquetas — pesada y en mayúsculas) + Barlow
+// (textos e interfaz), del Design System «Pura Pasión — Branding y web».
+// TTF de Google Fonts (licencia OFL, ver public/fonts/purapasion/OFL-*.txt),
+// solo los pesos que pide el manual. Consumidas por app/site-purapasion.css.
+export const ppDisplay = localFont({
+  src: [
+    { path: "../public/fonts/purapasion/Saira-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/purapasion/Saira-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../public/fonts/purapasion/Saira-ExtraBold.ttf", weight: "800", style: "normal" },
+    { path: "../public/fonts/purapasion/Saira-Black.ttf", weight: "900", style: "normal" },
+  ],
+  variable: "--font-pp-display",
+  display: "swap",
+});
+
+export const ppBody = localFont({
+  src: [
+    { path: "../public/fonts/purapasion/Barlow-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/fonts/purapasion/Barlow-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/purapasion/Barlow-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../public/fonts/purapasion/Barlow-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-pp-body",
+  display: "swap",
+});

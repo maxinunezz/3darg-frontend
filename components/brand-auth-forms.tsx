@@ -22,6 +22,7 @@ interface Props {
 // admin y verse igual que el resto del sitio de la marca.
 const LOCAL_LOGOS: Record<string, string> = {
   minislam: "/minislam/logo-blanco.png",
+  purapasion: "/purapasion/logo.png",
 };
 
 function BrandLogo({ brand }: Props) {

@@ -11,6 +11,7 @@ import { CommunityAuthCTAs } from "@/components/community-auth-ctas";
 import { PrintGymHome } from "@/components/printgym/printgym-home";
 import { LumyHome } from "@/components/lumy/lumy-home";
 import { MiniSlamHome } from "@/components/minislam/minislam-home";
+import { PuraPasionHome } from "@/components/purapasion/purapasion-home";
 import { PendingOrderBanner } from "@/components/pending-order-banner";
 import type { Metadata } from "next";
 
@@ -484,6 +485,15 @@ export default async function BrandPage({
       <>
         <PendingOrderBanner brand={brand.slug} />
         <MiniSlamHome brand={brand} />
+      </>
+    );
+  }
+
+  if (brand.slug === "purapasion") {
+    return (
+      <>
+        <PendingOrderBanner brand={brand.slug} />
+        <PuraPasionHome brand={brand} allProducts={allProducts} />
       </>
     );
   }

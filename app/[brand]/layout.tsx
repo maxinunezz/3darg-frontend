@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { lmDisplay, lmSans, pgDisplay, pgBody, pgMono, msDisplay, msSans, msMono } from "@/lib/brand-fonts";
+import { lmDisplay, lmSans, pgDisplay, pgBody, pgMono, msDisplay, msSans, msMono, ppDisplay, ppBody } from "@/lib/brand-fonts";
+import { PuraPasionNavbar } from "@/components/purapasion/purapasion-navbar";
+import { PuraPasionFooter } from "@/components/purapasion/purapasion-footer";
 import { MiniSlamNavbar } from "@/components/minislam/minislam-navbar";
 import { MiniSlamFooter } from "@/components/minislam/minislam-footer";
 import { BrandNavbar } from "@/components/brand-navbar";
@@ -86,6 +88,21 @@ export default async function BrandLayout({
         <MiniSlamNavbar brand={brand} />
         <main className="flex-grow">{children}</main>
         <MiniSlamFooter brand={brand} />
+        <WhatsappCommunityWidget brand={brand} />
+      </div>
+    );
+  }
+
+  if (brand.slug === "purapasion") {
+    return (
+      <div className={`site-purapasion min-h-screen flex flex-col ${ppDisplay.variable} ${ppBody.variable}`}>
+        {/* La paleta vive en app/site-purapasion.css; Brand.theme queda igual de respaldo para las páginas genéricas. */}
+        {brand.theme && Object.keys(brand.theme).length > 0 && (
+          <BrandThemeInjector theme={brand.theme} slug={brand.slug} />
+        )}
+        <PuraPasionNavbar brand={brand} />
+        <main className="flex-grow">{children}</main>
+        <PuraPasionFooter brand={brand} />
         <WhatsappCommunityWidget brand={brand} />
       </div>
     );
